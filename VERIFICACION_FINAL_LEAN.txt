@@ -1,0 +1,62 @@
+========================================================================
+ACTA DE VERIFICACION FORMAL EN LEAN 4.36.0 + MATHLIB
+Teorema #591 de MILO — cierre_posI_mm_mp_c1 (Seccion 8.10, c = 1)
+========================================================================
+
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-19 20:08:01
+Indice Maestro de MILO: #591 (Seccion 8.10)
+Fuente original: FORMAL_N3/AuditoriaSeccion8_10.lean (lineas 62--80)
+Paquete Lake: Teorema591CierrePosIMMMPC1
+Toolchain: leanprover/lean4:v4.36.0
+Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+1. PARAMETROS DE COMPILACION SERIAL
+-----------------------------------
+- LEAN_NUM_THREADS = 1
+- Bandera de compilacion: lake env lean -j 1
+- Procesos lean remanentes al finalizar: LEAN_ACTIVOS: 0
+- Archivo 1 (extracto puro): Teorema591CierrePosIMMMPC1.lean -> EXIT_CODE_1 = 0
+- Archivo 2 (verificado con motores): Teorema591CierrePosIMMMPC1Verificado.lean -> EXIT_CODE_2 = 0
+- Errores: 0
+- Advertencias: 0
+- Ocurrencias de sorry: 0
+- Ocurrencias de sorryAx: 0
+- Ocurrencias de native_decide: 0
+
+2. AUDITORIA DE AXIOMAS (#print axioms)
+---------------------------------------
+Archivo 1 (Teorema591CierrePosIMMMPC1.lean):
+- CuadradosMagicos3x3.Nivel3.cierre_posI_mm_mp_c1
+  axioms: [propext, Classical.choice, Quot.sound]
+
+Archivo 2 (Teorema591CierrePosIMMMPC1Verificado.lean):
+- CuadradosMagicos3x3.Teorema591.cierre_posI_mm_mp_c1
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema591.identidad_suma_cuadrados_y_cierre_sin_signo
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema591.caracterizacion_igualdad_ciclica_FQW
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema591.mecanismo_multiplicativo_y_positividad_F
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema591.optimalidad_y_testigos_teorema_591
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema591.teorema_591_maestro
+  axioms: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION ARITMETICA INDEPENDIENTE EN SYMPY
+-------------------------------------------------
+- Script: PRUEBAS/verificar_teorema_591_sympy.py
+- Identidad 2*((F^2-QW)+(Q^2-FW)+(W^2-FQ)) = (F-Q)^2+(Q-W)^2+(W-F)^2: OK
+- Testigos de optimalidad (3,4,6), (4,6,3), (6,3,4) y (1,1,1): OK
+- Barrido acotado en [-15, 15]^3 (29791 ternas): 0 estrictas, 0 debiles
+  fuera de la diagonal, 31 diagonales exactas: OK
+- Estado final: TEOREMA_591_SYMPY_OK
+
+4. DELIMITACION HONESTA DEL ALCANCE
+-----------------------------------
+Certifica incondicionalmente el cierre de Posicion I (-1,-1) con
+(eps_p, omega_p) = (-1,+1) en c = 1 (Seccion 8.10), su refinamiento sin
+hipotesis de signo y la caracterizacion exacta del sistema ciclico en Z^3.
+No cierra globalmente N3 ni resuelve 9/9 para omega(E) >= 4.
+========================================================================

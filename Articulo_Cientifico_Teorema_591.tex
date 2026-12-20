@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{Teorema \#591 de MILO: Cierre de Posici\'on I $(-1, -1)$ con $(\varepsilon_p, \omega_p) = (-1, +1)$ y Caracterizaci\'on por Suma de Cuadrados\\[0.35em]
+\large Teorema \#591 del \'Indice Maestro de MILO (\texttt{cierre\_posI\_mm\_mp\_c1})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{19 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco del sistema de investigaci\'on MILO sobre el problema del cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), presentamos el estudio algebraico completo y la verificaci\'on formal en Lean 4.36.0 + Mathlib del Teorema \#591 del \'Indice Maestro (\path{cierre_posI_mm_mp_c1}), perteneciente a la Secci\'on 8.10 del Nivel 3 (\path{FORMAL_N3/AuditoriaSeccion8_10.lean}, l\'ineas 62--80). El teorema cierra incondicionalmente la rama de Posici\'on I $(-1, -1)$ con $(\varepsilon_p, \omega_p) = (-1, +1)$ en la configuraci\'on $c = 1$, probando la incompatibilidad del sistema c\'iclico $F^2 < QW$, $Q^2 < FW$, $W^2 < FQ$ para enteros con $0 < Q, W$. Adem\'as del extracto puro basado en el argumento multiplicativo original, demostramos y formalizamos cuatro motores estructurales: (1) la identidad exacta de suma de cuadrados $2((F^2 - QW) + (Q^2 - FW) + (W^2 - FQ)) = (F - Q)^2 + (Q - W)^2 + (W - F)^2$, que cierra el sistema incluso sin hip\'otesis de signo y con dos desigualdades d\'ebiles y una estricta; (2) la caracterizaci\'on completa del sistema d\'ebil como la diagonal exacta $F = Q = W$; (3) la separaci\'on del mecanismo multiplicativo que fuerza $0 < F$ y $QW < F^2$; y (4) testigos enteros exactos que demuestran la optimalidad del sistema. Ambos m\'odulos Lean 4 compilan en serie con \texttt{0 sorry}, sin \path{native_decide} y \'unicamente axiomas est\'andar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico $3\times 3$ de cuadrados, Nivel 3 ($N_3$), Secci\'on 8.10, Posici\'on I, configuraci\'on $c = 1$, desigualdades c\'iclicas, suma de cuadrados, verificaci\'on formal, Lean 4.36.0, MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El objetivo del proyecto MILO es resolver el problema del cuadrado m\'agico $3\times 3$ formado por nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$), distintos dos a dos, primitivos y con las ocho sumas m\'agicas iguales a $3E$. Dentro de la estratificaci\'on de MILO seg\'un el n\'umero $\omega(E)$ de factores primos impares distintos del centro $E$, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) se encuentran cerrados, mientras que la Secci\'on 8.10 del Nivel 3 ($N_3$, $\omega(E) = 3$) cierra sistem\'aticamente las ramas de Posici\'on I bajo $(\varepsilon_p, \omega_p) = (-1, +1)$ en la configuraci\'on $c = 1$.
+
+En el m\'odulo \path{FORMAL_N3/AuditoriaSeccion8_10.lean}, las tres ramas de Posici\'on I con $(\varepsilon_p, \omega_p) = (-1, +1)$ se cierran sucesivamente mediante tres teoremas de desigualdades enteras: \path{cierre_posI_mp_mp_c1} (rama $(-1, +1)$), \path{cierre_posI_pm_mp_c1} (rama $(+1, -1)$) y el \textbf{Teorema \#591} (\path{cierre_posI_mm_mp_c1}, rama $(-1, -1)$). Mientras que las dos primeras ramas requieren cotas num\'ericas m\'inimas sobre $Q$ o $F$ ($1 < Q$ y $25 \le F$, respectivamente), la rama $(-1, -1)$ exhibe una simetr\'ia c\'iclica completa en las tres variables $(F, Q, W)$ que permite un cierre puramente algebraico sin cotas num\'ericas inferiores.
+
+\paragraph{Enunciado formal del Teorema \#591.}
+Para cualesquiera $F, Q, W \in \mathbb{Z}$ tales que $0 < Q$, $0 < W$ y
+\begin{equation}\label{eq:ciclico_591}
+  F^2 < Q W, \qquad Q^2 < F W, \qquad W^2 < F Q,
+\end{equation}
+se produce una contradicci\'on (\texttt{False}).
+
+En el m\'odulo verificado \path{Teorema591CierrePosIMMMPC1Verificado.lean}, integramos el extracto puro con cuatro motores estructurales y un Teorema Maestro:
+\begin{itemize}
+  \item \textbf{Motor 1} (\path{identidad_suma_cuadrados_y_cierre_sin_signo}): identidad de suma de cuadrados y cierre incondicional de $F^2 \le QW$, $Q^2 \le FW$, $W^2 < FQ$ para todo $(F, Q, W) \in \mathbb{Z}^3$ sin asumir positividad.
+  \item \textbf{Motor 2} (\path{caracterizacion_igualdad_ciclica_FQW}): equivalencia exacta entre el sistema d\'ebil $(F^2 \le QW \land Q^2 \le FW \land W^2 \le FQ)$ y la diagonal $F = Q = W$.
+  \item \textbf{Motor 3} (\path{mecanismo_multiplicativo_y_positividad_F}): derivaci\'on directa de $0 < F \land QW < F^2$ a partir de $0 < Q, W$, $Q^2 < FW$ y $W^2 < FQ$.
+  \item \textbf{Motor 4} (\path{optimalidad_y_testigos_teorema_591}): testigos positivos que prueban que omitir cualquiera de las tres desigualdades o eliminar toda estrictez produce sistemas satisfacibles.
+\end{itemize}
+
+\paragraph{Delimitaci\'on honesta del alcance.}
+El Teorema \#591 y sus cuatro motores cierran de manera incondicional la rama de Posici\'on I $(-1, -1)$ con $(\varepsilon_p, \omega_p) = (-1, +1)$ en $c = 1$ (Secci\'on 8.10) y caracterizan completamente el sistema cuadr\'atico c\'iclico asociado sobre $\mathbb{Z}^3$. No cierran por s\'i solos la totalidad del nivel $N_3$ ni resuelven el problema global $9/9$ estrictamente positivo para centros con $\omega(E) \ge 4$.
+
+\section{Doble cierre: mecanismo multiplicativo e identidad de suma de cuadrados}
+
+El sistema \eqref{eq:ciclico_591} admite dos demostraciones algebraicas completamente independientes, cada una de las cuales revela una faceta estructural distinta del problema.
+
+\paragraph{Enfoque 1: Mecanismo multiplicativo (extracto original y Motor 3).}
+Bajo $0 < Q$ y $0 < W$, los cuadrados $Q^2$ y $W^2$ son estrictamente positivos. De $Q^2 < FW$ y $W^2 < FQ$ se deduce en primer lugar $0 < FW$, que junto con $0 < W$ obliga a $0 < F$. Multiplicando ambas desigualdades estrictas entre n\'umeros positivos resulta
+\[
+  (Q W)^2 = Q^2 W^2 < (F W)(F Q) = (Q W) F^2.
+\]
+Como $Q W > 0$, la cancelaci\'on multiplicativa por la izquierda en $\mathbb{Z}$ entrega inmediatamente
+\[
+  Q W < F^2,
+\]
+lo cual contradice de forma directa la primera desigualdad $F^2 < Q W$ (e incluso la versi\'on d\'ebil $F^2 \le Q W$).
+
+\paragraph{Enfoque 2: Identidad de suma de cuadrados y cierre sin signo (Motores 1 y 2).}
+Consideremos la suma de las tres diferencias asociadas a \eqref{eq:ciclico_591}, multiplicada por $2$ para permanecer estrictamente dentro del anillo $\mathbb{Z}$:
+\begin{equation}\label{eq:sos_591}
+  2\bigl((F^2 - QW) + (Q^2 - FW) + (W^2 - FQ)\bigr) = (F - Q)^2 + (Q - W)^2 + (W - F)^2.
+\end{equation}
+Dado que cada t\'ermino del miembro derecho es un cuadrado en $\mathbb{Z}$ (por tanto $\ge 0$), el miembro izquierdo es siempre no negativo para \emph{todo} $(F, Q, W) \in \mathbb{Z}^3$, con total independencia del signo de $F$, $Q$ y $W$.
+
+De \eqref{eq:sos_591} se desprenden dos consecuencias inmediatas mucho m\'as fuertes que el enunciado original:
+\begin{enumerate}
+  \item \textbf{Cierre con una sola desigualdad estricta y sin hip\'otesis de signo:} si $F^2 \le QW$, $Q^2 \le FW$ y $W^2 < FQ$, entonces $(F^2 - QW) \le 0$, $(Q^2 - FW) \le 0$ y $(W^2 - FQ) < 0$, luego el miembro izquierdo de \eqref{eq:sos_591} es estrictamente negativo ($< 0$), contradiciendo la no negatividad del miembro derecho ($\ge 0$).
+  \item \textbf{Caracterizaci\'on exacta del sistema d\'ebil:} si $F^2 \le QW$, $Q^2 \le FW$ y $W^2 \le FQ$, entonces el miembro izquierdo de \eqref{eq:sos_591} es $\le 0$ y el miembro derecho es $\ge 0$, lo cual obliga a que la suma de los tres cuadrados valga $0$. Al ser cuadrados enteros, cada uno debe anularse por separado:
+  \[
+    (F - Q)^2 = 0 \implies F = Q, \qquad (Q - W)^2 = 0 \implies Q = W.
+  \]
+  Rec\'iprocamente, si $F = Q = W$, las tres desigualdades se convierten en la identidad $F^2 \le F^2$. As\'i, la diagonal $\{(t, t, t) : t \in \mathbb{Z}\}$ constituye el conjunto exacto de soluciones del sistema d\'ebil.
+\end{enumerate}
+
+\section{Optimalidad del sistema y auditor\'ia en SymPy (Motor 4)}
+
+Para verificar que ninguna de las tres desigualdades de \eqref{eq:ciclico_591} es superflua y que la estrictez de al menos una de ellas es indispensable, el Motor 4 (\path{optimalidad_y_testigos_teorema_591}) certifica cuatro testigos enteros positivos:
+
+\begin{center}
+{\small
+\begin{tabular}{|l|c|c|c|c|l|}
+\hline
+\textbf{Subsistema satisfecho} & $(F, Q, W)$ & $F^2$ vs $QW$ & $Q^2$ vs $FW$ & $W^2$ vs $FQ$ & \textbf{Observaci\'on} \\
+\hline
+Sin $W^2 < FQ$ & $(3, 4, 6)$ & $9 < 24$ & $16 < 18$ & $36 > 12$ & 2 estrictas v\'alidas \\
+Sin $Q^2 < FW$ & $(4, 6, 3)$ & $16 < 18$ & $36 > 12$ & $9 < 24$ & 2 estrictas v\'alidas \\
+Sin $F^2 < QW$ & $(6, 3, 4)$ & $36 > 12$ & $9 < 24$ & $16 < 18$ & 2 estrictas v\'alidas \\
+Sistema d\'ebil ($\le, \le, \le$) & $(1, 1, 1)$ & $1 \le 1$ & $1 \le 1$ & $1 \le 1$ & Soluci\'on diagonal \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+El script independiente \path{PRUEBAS/verificar_teorema_591_sympy.py} verific\'o simb\'olicamente las identidades \eqref{eq:sos_591} y multiplicativas, valid\'o los cuatro testigos y ejecut\'o un barrido exacto acotado sobre todo el cubo $[-15, 15]^3 \subset \mathbb{Z}^3$ ($31^3 = 29\,791$ ternas enteras): se encontraron exactamente $0$ soluciones del sistema estricto, $0$ soluciones no diagonales del sistema d\'ebil y exactamente $31$ soluciones diagonales $(t, t, t)$ con $t \in [-15, 15]$ (\texttt{TEOREMA\_591\_SYMPY\_OK}).
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La compilaci\'on en serie (\path{LEAN_NUM_THREADS=1}, \texttt{lake env lean -j 1}) de los dos m\'odulos del paquete —el extracto puro \path{Teorema591CierrePosIMMMPC1.lean} y la extensi\'on verificada \path{Teorema591CierrePosIMMMPC1Verificado.lean}— finaliz\'o en primera pasada con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, cero errores, cero advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \path{native_decide} y \path{LEAN_ACTIVOS: 0}:
+
+\begin{center}
+{\small
+\begin{tabular}{|p{5.5cm}|p{5.3cm}|p{3.9cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\path{cierre_posI_mm_mp_c1} & Extracto puro del Teorema \#591 (Posici\'on I $(-1, -1)$) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{identidad_suma_cuadrados_y_cierre_sin_signo} & Motor 1: identidad de suma de cuadrados y cierre sin signo & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{caracterizacion_igualdad_ciclica_FQW} & Motor 2: equivalencia del sistema d\'ebil con $F = Q = W$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{mecanismo_multiplicativo_y_positividad_F} & Motor 3: $0 < Q, W \land Q^2 < FW \land W^2 < FQ \implies 0 < F \land QW < F^2$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{optimalidad_y_testigos_teorema_591} & Motor 4: testigos $(3, 4, 6)$, $(4, 6, 3)$, $(6, 3, 4)$ y $(1, 1, 1)$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{teorema_591_maestro} & Integraci\'on completa del Teorema \#591 y sus motores & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{milo_810}
+G. A. Rojas Avil\'es, \emph{Secci\'on 8.10: Cierre de Posici\'on I en $c = 1$ (\texttt{cierre\_posI\_mm\_mp\_c1})}, m\'odulo interno \path{FORMAL_N3/AuditoriaSeccion8_10.lean}, l\'ineas 62--80, Proyecto MILO, Honda, Tolima, Colombia.
+
+\bibitem{milo_hallazgo_810}
+G. A. Rojas Avil\'es, \emph{Secci\'on 8.10: cierre de Posici\'on I y reducci\'on en $c = 1$ y $c = 2$}, documento interno \path{HALLAZGOS/2026-11-27_c1_c2_seccion_8_10_cierre_wp_pos_posI_y_reduccion_gz_c2.tex}, Proyecto MILO.
+
+\bibitem{milo_demo591}
+G. A. Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#591 de MILO: Cierre de Posici\'on I $(-1, -1)$ con $(\varepsilon_p, \omega_p) = (-1, +1)$}, documento adjunto \path{Demostracion_Completa_Teorema_591.pdf}, Proyecto MILO, 19 de diciembre de 2026.
+
+\bibitem{milo_sympy591}
+G. A. Rojas Avil\'es, \emph{Verificaci\'on simb\'olica y aritm\'etica exacta del Teorema \#591}, script interno \path{PRUEBAS/verificar_teorema_591_sympy.py}, Proyecto MILO, 19 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}

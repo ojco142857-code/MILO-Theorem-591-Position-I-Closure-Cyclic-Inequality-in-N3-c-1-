@@ -1,0 +1,24 @@
+﻿=== VERIFICACION LEAN 4.36.0 + MATHLIB (SERIE, LEAN_NUM_THREADS=1, -j 1) ===
+FECHA_LOCAL_HONDA: 2026-12-19 20:08:01
+ARCHIVO_1: Teorema591CierrePosIMMMPC1.lean
+'CuadradosMagicos3x3.Nivel3.cierre_posI_mm_mp_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+
+ARCHIVO_2: Teorema591CierrePosIMMMPC1Verificado.lean
+'CuadradosMagicos3x3.Teorema591.cierre_posI_mm_mp_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Teorema591.identidad_suma_cuadrados_y_cierre_sin_signo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema591.caracterizacion_igualdad_ciclica_FQW' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema591.mecanismo_multiplicativo_y_positividad_F' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema591.optimalidad_y_testigos_teorema_591' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema591.teorema_591_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0
